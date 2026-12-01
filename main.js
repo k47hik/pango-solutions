@@ -166,7 +166,8 @@ if (form) {
         fitCase();
         form.classList.remove("tried");
         note.classList.add("ok"); // a confirmation, shown in ink
-        note.textContent = "Thank you. Your message has been sent; we will reply by email.";
+        note.textContent =
+          "Thank you for contacting Pango Solutions. We have received your message, and a member of our team will contact you shortly.";
       })
       .catch(() => {
         note.classList.remove("ok");
