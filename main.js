@@ -83,12 +83,23 @@ document.addEventListener("keydown", (e) => {
   });
 });
 
-// Contact form: no server, it opens the visitor's email app with the message filled in.
+// Contact form: the message is posted to FormSubmit, which emails it to CONTACT_EMAIL; the page stays open.
 const form = document.getElementById("form");
 if (form) {
   const note = document.getElementById("form-note");
   const asks = { name: "your name", email: "a valid email", case: "a few lines about the case" };
   const needed = [...form.querySelectorAll("[required]")];
+  // While "Your case" is empty, the box grows to show the whole example message (its placeholder).
+  const caseBox = form.elements.case;
+  const fitCase = () => {
+    if (caseBox.value) return;
+    caseBox.style.height = "";
+    const border = caseBox.offsetHeight - caseBox.clientHeight;
+    if (caseBox.scrollHeight > caseBox.clientHeight) caseBox.style.height = caseBox.scrollHeight + border + "px";
+  };
+  fitCase();
+  document.fonts?.ready.then(fitCase); // measured again in the web font
+  window.addEventListener("resize", fitCase);
   // Mark each wrong field (aria-invalid, described by the note) and name only those fields in the note.
   const check = () => {
     const missing = [];
@@ -119,20 +130,36 @@ if (form) {
       form.reportValidity();
       return;
     }
-    note.classList.add("ok"); // the line below is a confirmation, shown in ink
-    const d = new FormData(form);
-    const subject = `Enquiry: ${d.get("topic")}`;
-    const body = [
-      `Name: ${d.get("name")}`,
-      `Email: ${d.get("email")}`,
-      `Company: ${d.get("company") || "-"}`,
-      `Interested in: ${d.get("topic")}`,
-      "",
-      d.get("case"),
-    ].join("\n");
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    note.textContent = "Your email app should open with the message ready to send.";
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) return; // a bot filled the hidden field
+    d._subject = `Website enquiry: ${d.topic}`;
+    d._replyto = d.email;
+    const button = form.querySelector('button[type="submit"]');
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(d),
+    })
+      .then((r) => r.json())
+      .then((r) => {
+        if (String(r.success) !== "true") throw new Error(r.message || "not sent");
+        form.reset();
+        fitCase();
+        form.classList.remove("tried");
+        note.classList.add("ok"); // a confirmation, shown in ink
+        note.textContent = "Thank you. Your message has been sent; we will reply by email.";
+      })
+      .catch(() => {
+        note.classList.remove("ok");
+        note.textContent = `The message could not be sent. Please write to ${CONTACT_EMAIL} instead.`;
+      })
+      .finally(() => {
+        button.disabled = false;
+        button.textContent = label;
+      });
   });
 }
 

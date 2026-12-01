@@ -810,3 +810,6 @@ td b, .pipe .num { font-variant-numeric: tabular-nums; }
 
 /* A no-break term inside a spec value keeps the value's own type (.spec span is the row label's style) */
 .spec .nw { font-size: inherit; font-weight: inherit; color: inherit; }
+
+/* Contact form: the spam trap field is never shown */
+.form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

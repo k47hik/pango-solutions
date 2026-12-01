@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css?v=8f9ad733c2">
+<link rel="stylesheet" href="styles.css?v=60d7bf7271">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -62,7 +62,10 @@
       <div><span class="num">Phone</span><a href="tel:+919342349945">+91 9342349945</a></div>
       <div><span class="num">Office</span><p>Pango Industrial Solutions<br>Chennai, Tamil Nadu, India</p></div>
     </div>
-    <form class="form" id="form" novalidate action="mailto:info@pangoinds.com" method="post" enctype="text/plain">
+    <form class="form" id="form" novalidate action="https://formsubmit.co/info@pangoinds.com" method="post">
+      <input type="hidden" name="_subject" value="Website enquiry">
+      <input type="hidden" name="_template" value="table">
+      <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
       <label><span>Company <small>optional</small></span><input name="company" autocomplete="organization"></label>
@@ -79,8 +82,8 @@
           <option>Testing</option>
         </select>
       </label>
-      <label class="full">Your case<textarea name="case" rows="5" required placeholder="Part, material, process, and what you need to know"></textarea></label>
-      <button class="btn btn-accent full" type="submit">Open in my email app</button>
+      <label class="full">Your case<textarea name="case" rows="7" required placeholder="Dear Pango Solutions team,&#10;&#10;I am interested in your products and engineering services, and would like to discuss how you can support our work. Could you please get in touch with me at your earliest convenience?&#10;&#10;Kind regards,&#10;[Name], [Company]"></textarea></label>
+      <button class="btn btn-accent full" type="submit">Send message</button>
       <p class="form-note full" id="form-note" role="status"></p>
     </form>
   </div>
@@ -107,6 +110,6 @@
   <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js?v=19369da150"></script>
+<script src="main.js?v=d5101b9c53"></script>
 </body>
 </html>
