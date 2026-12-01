@@ -1,5 +1,7 @@
 // The one place to set the address the contact form and the footer use.
 const CONTACT_EMAIL = "info@pangoinds.com";
+// The contact form is delivered to this inbox by FormSubmit (info@ forwarding did not receive its activation mail).
+const FORM_TO = "pangoinds@gmail.com";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -83,7 +85,7 @@ document.addEventListener("keydown", (e) => {
   });
 });
 
-// Contact form: the message is posted to FormSubmit, which emails it to CONTACT_EMAIL; the page stays open.
+// Contact form: the message is posted to FormSubmit, which emails it to FORM_TO; the page stays open.
 const form = document.getElementById("form");
 if (form) {
   const note = document.getElementById("form-note");
@@ -162,7 +164,7 @@ if (form) {
     }, 8000);
     const stop = new AbortController();
     const giveUp = setTimeout(() => stop.abort(), 60000);
-    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+    fetch(`https://formsubmit.co/ajax/${FORM_TO}`, {
       method: "POST",
       signal: stop.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
