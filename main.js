@@ -154,8 +154,17 @@ if (form) {
     const label = button.textContent;
     button.disabled = true;
     button.textContent = "Sending…";
+    // The relay can take half a minute to answer: say so, and give up after a minute.
+    note.classList.add("ok");
+    note.textContent = "Sending your message…";
+    const slow = setTimeout(() => {
+      note.textContent = "Still sending. This can take up to a minute; please keep this page open.";
+    }, 8000);
+    const stop = new AbortController();
+    const giveUp = setTimeout(() => stop.abort(), 60000);
     fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
       method: "POST",
+      signal: stop.signal,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(d),
     })
@@ -174,6 +183,8 @@ if (form) {
         note.textContent = `The message could not be sent. Please write to ${CONTACT_EMAIL} instead.`;
       })
       .finally(() => {
+        clearTimeout(slow);
+        clearTimeout(giveUp);
         button.disabled = false;
         button.textContent = label;
       });
