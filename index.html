@@ -7,15 +7,16 @@
 <meta name="description" content="Pango Solutions makes SiM2Pro, a finite element platform with WeldPro, HTPro, MetaPro and MatPro, and offers consulting, training and testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8f9ad733c2">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="Pango Solutions home">
+    <a class="brand" href="index.html" aria-label="SiM2Pro by Pango Solutions, home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
         <defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6961"/><stop offset=".55" stop-color="#ff453a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
         <rect x="1" y="1" width="30" height="30" rx="7" fill="#1d1d1f"/>
@@ -24,6 +25,7 @@
       </svg>
       <span class="wm">SiM<b>2</b>Pro <small>by Pango Solutions</small></span>
     </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <div class="drop">
@@ -42,11 +44,10 @@
       <a href="learn.html">Learn</a>
       <a class="btn btn-accent nav-cta" href="contact.html">Contact</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
@@ -65,7 +66,7 @@
     <img class="stage-anim slide" data-name="Microstructure" data-frames="64" data-base="assets/microstructure/f" data-slow="6" src="assets/microstructure-poster.jpg" width="1600" height="1000" alt="Grains coarsening in a Monte Carlo Potts model, computed with MMSP" loading="lazy">
     <img class="stage-anim slide" data-name="Composites" data-frames="50" data-base="assets/comp-part/f" data-slow="5" src="assets/comp-part-poster.jpg" width="1600" height="1000" alt="Quasi-isotropic carbon/epoxy plate with a central hole pulled in tension: the worst-ply Tsai-Wu index rises with load and peaks at the hole edge, where a 90 degree ply fails first, computed with MatPro and CalculiX" loading="lazy">
     <img class="stage-anim slide" data-name="Fluid flow" data-frames="54" data-base="assets/cfd/f" data-slow="0" src="assets/cfd-poster.jpg" width="1600" height="1000" alt="Flow in a lid-driven cavity solved with OpenFOAM" loading="lazy">
-    <div class="slide-tabs" role="group" aria-label="Choose a process"><button type="button" class="slide-tab is-on" data-go="0">Welding</button><button type="button" class="slide-tab" data-go="1">Heat treatment</button><button type="button" class="slide-tab" data-go="2">Thermodynamics</button><button type="button" class="slide-tab" data-go="3">Microstructure</button><button type="button" class="slide-tab" data-go="4">Composites</button><button type="button" class="slide-tab" data-go="5">Fluid flow</button></div>
+    <div class="slide-tabs" role="group" aria-label="Choose a process"><button type="button" class="slide-tab is-on" aria-pressed="true" data-go="0">Welding</button><button type="button" class="slide-tab" aria-pressed="false" data-go="1">Heat treatment</button><button type="button" class="slide-tab" aria-pressed="false" data-go="2">Thermodynamics</button><button type="button" class="slide-tab" aria-pressed="false" data-go="3">Microstructure</button><button type="button" class="slide-tab" aria-pressed="false" data-go="4">Composites</button><button type="button" class="slide-tab" aria-pressed="false" data-go="5">Fluid flow</button></div>
   </figure>
   <p class="wrap fine anim-note hero-note">Demonstrations with assumed data. Thermodynamics is OpenCalphad's result, run through a separate tool while SiM2Pro's CALPHAD interface is in development. Microstructure is MMSP's, a separate study, not part of MetaPro. Fluid flow is OpenFOAM's cavity tutorial.</p>
 </section>
@@ -75,18 +76,18 @@
     <h2>One platform. <em>Four process products.</em></h2>
     <p class="sub">SiM2Pro is the workbench. Add the product your process needs.</p>
     <div class="grid prod-grid two-col">
-      <a class="prod wide" href="sim2pro.html">
-        <div><h3>SiM2Pro <small>Platform</small></h3><p>CAD, mesh, set-up, solve and results in one studio. Every action is recorded as a script, and an AI agent can drive it.</p><span class="more">See the platform</span></div>
+      <a class="prod wide" href="sim2pro.html" aria-labelledby="plat-name plat-more">
+        <div><h3 id="plat-name">SiM2Pro <small>Platform</small></h3><p>CAD, mesh, set-up, solve and results in one studio. Every action is recorded as a script, and an AI agent can drive it.</p><span class="more" id="plat-more">See the platform</span></div>
         <figure class="plat-slides slides" data-every="2000">
           <img class="stage-anim slide is-on" data-frames="51" data-base="assets/loader/f" data-slow="6" src="assets/loader-poster.jpg" width="1600" height="1000" alt="Knuckle-boom loader arm under a hook load rising to 30 kN, von Mises stress on the deformed steel structure, computed with CalculiX" loading="lazy">
           <img class="stage-anim slide" data-frames="64" data-base="assets/buckling/f" data-slow="6" src="assets/buckling-poster.jpg" width="1600" height="1000" alt="A 12 m steel I-beam under end moments buckling sideways and twisting, lateral-torsional buckling past the critical moment, coloured by displacement, computed with CalculiX" loading="lazy">
           <img class="stage-anim slide" data-frames="50" data-base="assets/tower/f" data-slow="6" src="assets/tower-poster.jpg" width="1600" height="1000" alt="Four-legged steel tower with X-bracing leaning under wind and deck loads, members coloured by von Mises stress, computed with CalculiX" loading="lazy">
         </figure>
       </a>
-      <a class="prod" href="weldpro.html"><h3>WeldPro <small>Welding</small></h3><p>Moving heat sources along a weld path, with the bead laid as the torch passes.</p><span class="more">See WeldPro</span><img class="prod-img" loading="lazy" src="assets/photo-welding.jpg" alt="" width="2000" height="1442"></a>
-      <a class="prod" href="htpro.html"><h3>HTPro <small>Heat treatment</small></h3><p>Quenching and carburizing: cooling, phases, stress and distortion.</p><span class="more">See HTPro</span><img class="prod-img" loading="lazy" src="assets/photo-quench.jpg" alt="" width="2000" height="1630"></a>
+      <a class="prod" href="weldpro.html"><h3>WeldPro <small>Welding</small></h3><p>Moving heat sources along a weld path, with the bead laid as the torch passes.</p><span class="more">See WeldPro</span><img class="prod-img" loading="lazy" src="assets/photo-welding.jpg" alt="" width="1200" height="865"></a>
+      <a class="prod" href="htpro.html"><h3>HTPro <small>Heat treatment</small></h3><p>Quenching and carburizing: cooling, phases, stress and distortion.</p><span class="more">See HTPro</span><img class="prod-img" loading="lazy" src="assets/photo-quench.jpg" alt="" width="1200" height="978"></a>
       <a class="prod" href="metapro.html"><h3>MetaPro <small>Metallurgy</small></h3><p>CCT diagrams from composition, critical temperatures and dilatometry.</p><span class="more">See MetaPro</span><img class="prod-img" loading="lazy" src="assets/photo-metallography.jpg" alt="" width="1000" height="839"></a>
-      <a class="prod" href="matpro.html"><h3>MatPro <small>Composites</small></h3><p>Fibre and matrix to ply, laminate and failure, in one product.</p><span class="more">See MatPro</span><img class="prod-img" loading="lazy" src="assets/photo-composite.jpg" alt="" width="2400" height="1800"></a>
+      <a class="prod" href="matpro.html"><h3>MatPro <small>Composites</small></h3><p>Fibre and matrix to ply, laminate and failure, in one product.</p><span class="more">See MatPro</span><img class="prod-img" loading="lazy" src="assets/photo-composite.jpg" alt="" width="1200" height="900"></a>
     </div>
   </div>
 </section>
@@ -154,6 +155,6 @@
   <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=0f94e7c8f7"></script>
 </body>
 </html>

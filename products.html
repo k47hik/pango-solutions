@@ -7,15 +7,16 @@
 <meta name="description" content="SiM2Pro, the finite element platform, and its process products: WeldPro for welding, HTPro for heat treatment, MetaPro for metallurgy and MatPro for composites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8f9ad733c2">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="Pango Solutions home">
+    <a class="brand" href="index.html" aria-label="SiM2Pro by Pango Solutions, home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
         <defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6961"/><stop offset=".55" stop-color="#ff453a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
         <rect x="1" y="1" width="30" height="30" rx="7" fill="#1d1d1f"/>
@@ -24,6 +25,7 @@
       </svg>
       <span class="wm">SiM<b>2</b>Pro <small>by Pango Solutions</small></span>
     </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="index.html">Home</a>
       <div class="drop">
@@ -42,11 +44,10 @@
       <a href="learn.html">Learn</a>
       <a class="btn btn-accent nav-cta" href="contact.html">Contact</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="phero">
   <div class="wrap">
     <h1>One platform. <em>Add the process you need.</em></h1>
@@ -57,10 +58,10 @@
 <section class="sec">
   <div class="wrap">
     <h2 class="sr-only">The platform and its products</h2>
-    <a class="prod wide tall" href="sim2pro.html">
-      <div><h3>SiM2Pro <small>Platform</small></h3><p>A desktop studio over a typed Python model: import or sketch the geometry, mesh it, set up the study, solve with CalculiX or the built-in solver, review the results. Every action is recorded as a script, and an AI agent can drive the whole thing.</p><span class="more">See the platform</span></div>
+    <a class="prod wide tall" href="sim2pro.html" aria-labelledby="plat-name plat-more">
+      <div><h3 id="plat-name">SiM2Pro <small>Platform</small></h3><p>A desktop studio over a typed Python model: import or sketch the geometry, mesh it, set up the study, solve with CalculiX or the built-in solver, review the results. Every action is recorded as a script, and an AI agent can drive the whole thing.</p><span class="more" id="plat-more">See the platform</span></div>
       <figure class="plat-slides slides" data-every="2000">
-        <img class="stage-anim slide is-on" data-frames="51" data-base="assets/loader/f" data-slow="6" src="assets/loader-poster.jpg" width="1600" height="1000" alt="Knuckle-boom loader arm under a hook load rising to 30 kN, von Mises stress on the deformed steel structure, computed with CalculiX" loading="lazy">
+        <img class="stage-anim slide is-on" data-frames="51" data-base="assets/loader/f" data-slow="6" src="assets/loader-poster.jpg" width="1600" height="1000" alt="Knuckle-boom loader arm under a hook load rising to 30 kN, von Mises stress on the deformed steel structure, computed with CalculiX" fetchpriority="high">
         <img class="stage-anim slide" data-frames="64" data-base="assets/buckling/f" data-slow="6" src="assets/buckling-poster.jpg" width="1600" height="1000" alt="A 12 m steel I-beam under end moments buckling sideways and twisting, lateral-torsional buckling past the critical moment, coloured by displacement, computed with CalculiX" loading="lazy">
         <img class="stage-anim slide" data-frames="50" data-base="assets/tower/f" data-slow="6" src="assets/tower-poster.jpg" width="1600" height="1000" alt="Four-legged steel tower with X-bracing leaning under wind and deck loads, members coloured by von Mises stress, computed with CalculiX" loading="lazy">
       </figure>
@@ -71,13 +72,13 @@
         <h3>WeldPro <small>Welding</small></h3>
         <p>Goldak, Gaussian, conical and cylindrical heat sources moving along a weld path. Filler is added as the torch passes, and the temperatures drive the stress steps.</p>
         <span class="more">See WeldPro</span>
-        <img class="prod-img" loading="lazy" src="assets/photo-welding.jpg" alt="" width="2000" height="1442">
+        <img class="prod-img" loading="lazy" src="assets/photo-welding.jpg" alt="" width="1200" height="865">
       </a>
       <a class="prod pic" href="htpro.html">
         <h3>HTPro <small>Heat treatment</small></h3>
         <p>Quenching and carburizing of steel parts: film coefficients from thermocouples, phases on cooling, residual stress and distortion.</p>
         <span class="more">See HTPro</span>
-        <img class="prod-img" loading="lazy" src="assets/photo-quench.jpg" alt="" width="2000" height="1630">
+        <img class="prod-img" loading="lazy" src="assets/photo-quench.jpg" alt="" width="1200" height="978">
       </a>
       <a class="prod pic" href="metapro.html">
         <h3>MetaPro <small>Metallurgy</small></h3>
@@ -89,7 +90,7 @@
         <h3>MatPro <small>Composites</small></h3>
         <p>Unit-cell micromechanics, classical lamination theory, failure criteria and progressive failure, as one product.</p>
         <span class="more">See MatPro</span>
-        <img class="prod-img" loading="lazy" src="assets/photo-composite.jpg" alt="" width="2400" height="1800">
+        <img class="prod-img" loading="lazy" src="assets/photo-composite.jpg" alt="" width="1200" height="900">
       </a>
     </div>
   </div>
@@ -148,6 +149,6 @@
   <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=0f94e7c8f7"></script>
 </body>
 </html>

@@ -12,11 +12,36 @@
   --red-deep: #a30010;
   --red-bright: #ff453a;
   --red-tint: #fff1f2;
-  --sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
   --r: 22px;
   --r-lg: 28px;
   --ease: cubic-bezier(.16, 1, .3, 1);
+  /* shared tokens, refinement pass 2026-12-01 */
+  /* motion */
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --t-press: 100ms; --t-fast: 150ms; --t-base: 220ms; --t-slow: 400ms;
+  /* radius scale: --r-sm, --r-md, then --r and --r-lg above */
+  --r-sm: 12px; --r-md: 16px;
+  /* neutral roles: existing values only, red stays the one accent */
+  --grey-strong: #424245;  /* small secondary text that must pass 4.5:1 on any ground */
+  --control: #86868b;      /* form-field borders, 3.6:1 on white */
+  --on-dark: #f5f5f7;      /* text on black bands and dark panels */
+  --panel-dark: #161617;   /* the code-tree panel */
+  --frame: #0b0b0c;        /* ground of the rendered animation frames */
+  --rule-dark: #424245;    /* dividers on black */
+  /* type sizes */
+  --fs-12: .75rem; --fs-13: .8125rem; --fs-14: .875rem; --fs-16: 1rem; --fs-18: 1.125rem;
+  --fs-20: 1.25rem; --fs-21: 1.3125rem; --fs-24: 1.5rem; --fs-28: 1.75rem;
+  /* spacing: one 4 px scale; the tiers step down at 980 px and 640 px (end of file) */
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 40px; --space-3xl: 48px; --space-4xl: 64px;
+  --gutter: 22px;
+  --sec-y: var(--space-4xl);    /* band padding, top and bottom: 64, then 56, then 48 */
+  --head-gap: var(--space-2xl); /* heading block to its grid, list, table or figure: 40, then 32 */
+  --two-gap: var(--space-3xl);  /* columns of .two and of the product hero: 48, then 32 */
+  --grid-gap: var(--space-md);  /* between cards: 16 */
+  --card-pad: var(--space-xl);  /* inside every card: 32, then 24 */
 }
 
 * { box-sizing: border-box; }
@@ -353,36 +378,13 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
   .menu-head + a + .menu-head { margin-top: 4px; padding-top: 8px; }
 }
 
-/* hero stage: the photograph dimmed behind, the studio window in front */
-.stage { position: relative; display: grid; place-items: center; padding: 56px 40px; background: var(--black); }
-.stage .stage-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; }
-.stage-win {
-  position: relative; width: min(820px, 100%); animation: none;
-  background: #0b0b0c; border-color: rgba(255, 255, 255, .16); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9);
-}
-.stage-win .window-bar { background: #1d1d1f; border-bottom-color: rgba(255, 255, 255, .1); }
-.stage-win .window-bar i { background: #48484a; }
-.stage-win .window-bar span { color: var(--grey-dark); }
-.stage-win > img, .stage-win > video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-@media (max-width: 640px) { .stage { padding: 28px 14px; } }
-
-.stage-win picture, .stage-win picture img { display: block; width: 100%; height: auto; }
-.stage-toggle {
-  margin-left: auto; font: 500 .74rem/1 var(--sans); color: #f5f5f7; background: #3a3a3c; border: 0;
-  border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: background .2s var(--ease);
-}
-.stage-toggle:hover { background: #545456; }
-.stage-toggle:active { transform: scale(.96); }
-
 /* hero: the simulation animation alone */
 .hero-photo.anim { position: relative; background: #0b0b0c; }
 .hero-photo.anim picture { display: block; }
 .hero-photo.anim img { display: block; width: 100%; height: auto; max-height: 76vh; object-fit: cover; }
-.hero-photo.anim .stage-toggle { position: absolute; right: 16px; bottom: 16px; margin: 0; background: rgba(58, 58, 60, .9); }
 
 .hero-photo.anim { animation: enter 1.1s var(--ease) both; }
 .hero-photo.anim img { aspect-ratio: 16 / 10; height: auto; max-height: none; }
-.hero-photo.anim .stage-toggle { padding: 9px 16px; font-size: .82rem; }
 
 .sec .hero-photo.anim { margin-top: 56px; }
 
@@ -429,14 +431,6 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
 .t-sym { fill: #f5f5f7; font: 600 22px var(--sans); }
 .t-label { fill: #a1a1a6; font: 500 16px var(--sans); }
 .t-node.on .t-label { fill: #ffffff; }
-.tetra-list { display: grid; gap: 2px; }
-.tetra-list li {
-  padding: 9px 14px; border-radius: 12px; color: var(--grey-dark); font-size: .92rem; line-height: 1.45;
-  transition: background .3s var(--ease), color .3s var(--ease);
-}
-.tetra-list li b { display: block; color: #f5f5f7; font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
-.tetra-list li.is-on { background: rgba(255, 255, 255, .08); color: #f5f5f7; }
-.tetra-list li.is-on b { color: var(--red-bright); }
 .tetra-not { color: var(--grey-dark); margin-top: 16px; padding: 0 14px; }
 @media (max-width: 980px) { .tetra { max-width: 480px; margin: 0 auto; width: 100%; } }
 /* the honesty line under a simulation animation */
@@ -504,3 +498,315 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
 .sec.dark .pipe .num { color: var(--red-bright); }
 .hero-note { max-width: 800px; margin: 12px auto 0; text-align: center; }
 .two .anim-note { margin-top: 10px; }
+
+/* Refinement pass, 2026-12-01, ui-ux-pro-max */
+
+/* system / tokens: the spacing tiers step down on smaller screens (base values in :root) */
+@media (max-width: 980px) { :root { --sec-y: 56px; --two-gap: var(--space-xl); } }
+@media (max-width: 640px) { :root { --sec-y: var(--space-3xl); --head-gap: var(--space-xl); --card-pad: var(--space-lg); } }
+
+/* system / colour: red marks what can be clicked; step numbers, labels and benchmark IDs are neutral */
+.brand small { color: var(--grey-strong); } /* 6.6:1 when the 82 % white bar is over a black band */
+.num { color: var(--grey); font-size: var(--fs-13); }
+.sec.dark .num, .sec.dark .pipe .num { color: var(--grey-dark); }
+td b { color: var(--ink); }
+
+/* system / small text: one style for every note (fine print and the honesty notes); nothing under 12 px */
+.fine, .anim-note, .hero-media .anim-note { font-size: var(--fs-12); line-height: 1.45; letter-spacing: 0; }
+.t-label { font-size: 20px; } /* HTPro coupling labels: 20 of 560 viewBox units, 12 px or more on screen */
+
+/* system / figures: tabular digits only in the number cells; the Error pill in the row's own face */
+table { font-variant-numeric: normal; }
+td.r { font-variant-numeric: tabular-nums; }
+.pill { font: 600 var(--fs-13)/1 var(--sans); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* system / type: body text in rem, so it follows the reader's font-size setting (17 px; 16 px on phones) */
+body { font-size: 1.0625rem; font-optical-sizing: auto; }
+@media (max-width: 640px) { body { font-size: var(--fs-16); } }
+
+/* system / type: one heading scale (page title > section title > card title), semibold, lighter tracking */
+h1, h2 { font-weight: 600; letter-spacing: -0.025em; }
+b, strong { font-weight: 600; }
+.phero h1 { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.prod h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.prod.wide h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.svc h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+
+/* Bands: one padding token for every band and every hero (--sec-y: 64, 56 at <=980, 48 at <=640).
+   Where two bands of one colour meet, the gap is one band padding, not two. */
+.sec, .sec.compact { padding: var(--sec-y) var(--gutter); }
+.hero-in, .phero > .wrap { padding-top: var(--sec-y); }
+.phero > .wrap { padding-bottom: var(--sec-y); }
+.phero + .sec:not(.alt):not(.dark):not(.cta),
+.sec:not(.alt):not(.dark):not(.cta) + .sec:not(.alt):not(.dark):not(.cta),
+.sec.alt + .sec.alt,
+.sec.dark + .sec.dark { padding-top: 0; }
+
+/* Inside a band: a heading block sits --head-gap (40, 32 on phones) above its grid, steps, shot, spec list or animation;
+   smaller steps come from the 4 px scale. Keep the .anim-note line after the .fine line (both 0,1,0). */
+.grid, .pipe, .wide-shot, .spec.wide-spec, .tetra-sec .builder,
+.sec .hero-photo.anim, .sec.compact .hero-photo.anim { margin-top: var(--head-gap); }
+.sec .two > .hero-photo.anim { margin-top: 0; }
+.prod.wide + .grid { margin-top: var(--grid-gap); }
+.two > * > :first-child { margin-top: 0; }
+.sub + .spec { margin-top: var(--space-lg); }
+.sub, .hero .lede, .phero .lede, .ticks, .fine, .thumbs, .code, .plot.in { margin-top: var(--space-md); }
+.cta-row, .note { margin-top: var(--space-lg); }
+.band-in { gap: var(--space-lg); }
+.crumb { margin-bottom: var(--space-sm); }
+.anim-note, .hero-media .anim-note, .hero-note { margin-top: var(--space-sm); }
+
+/* Page ending: the closing band stays grey and stays last. A hairline (--line, inside the 1080 px wrap, like the legal line)
+   marks each place where grey meets grey; the footer drops its own top padding, so one band padding sits above the line.
+   Phones: Products and Company side by side, every footer link 44 px tall. */
+.sec.alt + .sec.cta { padding-top: 0; }
+.sec.alt + .sec.cta > .wrap { padding-top: var(--sec-y); border-top: 1px solid var(--line); }
+.foot { padding: 0 var(--gutter) var(--space-lg); }
+.foot-in { padding-top: var(--space-2xl); border-top: 1px solid var(--line); }
+.legal { margin-top: var(--space-xl); padding-top: var(--space-md); }
+@media (max-width: 640px) {
+  .foot-in { grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-lg); }
+  .foot-in > div { grid-column: 1 / -1; }
+  .foot nav { gap: 0; }
+  .foot nav a { display: flex; align-items: center; min-height: 44px; }
+}
+
+/* Figures and code: a plot is shown whole inside its white thumbnail; a command wraps at a space instead of being cut.
+   The OpenFOAM .tree is not touched, so its folder columns stay aligned. */
+.thumbs img { object-fit: contain; }
+.code { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--space-lg); }
+
+/* Columns and cards: one column gap, one card gap, one card inset, so text edges line up from card to card
+   (the wide SiM2Pro card included); HTPro's two result cards sit side by side on phones. */
+.two, .phero > .wrap.hero-in { gap: var(--two-gap); }
+.grid { gap: var(--grid-gap); }
+.q, .feat, .svc, .prod, .prod.wide { padding: var(--card-pad); }
+.prod p { margin-bottom: var(--space-md); }
+.prod-img { margin: var(--space-lg) calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)); width: calc(100% + 2 * var(--card-pad)); }
+.ex div { padding: var(--space-lg); }
+.tetra-not { padding: 0; }
+@media (max-width: 640px) {
+  .ht-results { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+  .ht-results figcaption { padding: var(--space-xs) var(--space-sm) var(--space-sm); text-wrap: balance; }
+}
+
+/* Numbered steps: one component (.pipe) on every page; four steps get four columns.
+   Phones: the number sits on the title's line and the text runs full width below (MatPro's long labels stay above). */
+.pipe.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 980px) {
+  .pipe, .pipe.six, .pipe.three, .pipe.four { grid-template-columns: 1fr 1fr; gap: var(--space-lg) 0; }
+}
+@media (max-width: 640px) {
+  .pipe, .pipe.six, .pipe.three, .pipe.four { grid-template-columns: 1fr; gap: var(--space-md) 0; }
+  .pipe li { padding: var(--space-sm) 0 0; }
+  .pipe:not(.three) li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-sm); align-items: baseline; }
+  .pipe:not(.three) h3 { margin-top: 0; }
+  .pipe:not(.three) p { grid-column: 1 / -1; }
+}
+
+/* Line breaks: no one-word last lines; a card label wraps as one unit; a note under a centred 800 px figure is centred
+   like the figure (product-hero notes stay left under theirs). */
+.lede, .sub, .fine, .note, .q p, .feat p, .svc p, .prod p, .ex p, .pipe p, .ticks li, .biglist li, .spec b { text-wrap: pretty; }
+.feat h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); }
+.feat h3 small { margin-left: 0; }
+.hero-photo.anim + .anim-note { text-align: center; text-wrap: balance; }
+.hero-media > .hero-photo.anim + .anim-note { text-align: left; text-wrap: pretty; }
+
+/* Light figures: one frame (a hairline, no shadow) and a short radius scale:
+   28 hero media and photos, 22 cards, 16 figures and code, 12 thumbnails. The SiM2Pro hero window keeps its frame. */
+.plot, .shot, .prod.wide > .plat-slides { border-radius: var(--r-md); border: 1px solid var(--hair); box-shadow: none; }
+.code, .tree { border-radius: var(--r-md); }
+
+/* Header (nav): skip link, phone menu, Products menu */
+/* the skip link is the first Tab stop on every page and shows only while it has focus */
+.skip {
+  position: fixed; top: var(--space-xs); left: var(--space-md); z-index: 60;
+  padding: var(--space-sm) var(--space-md); border-radius: 999px; background: var(--ink); color: var(--white);
+  font: 500 var(--fs-14)/1 var(--sans); letter-spacing: 0; text-decoration: none;
+}
+.skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#main:focus { outline: none; }
+/* shared timing for the nav links and the burger */
+.links a:not(.btn) { transition: opacity var(--t-fast) var(--ease); }
+.burger span { transition: transform var(--t-base) var(--ease); }
+/* phone menu, 980 px and below: it scrolls inside itself when it is taller than the screen (a 375 x 667
+   phone, landscape); rows stay at least 44 px; no caret, because the product list is always open here */
+@media (max-width: 980px) {
+  .links { max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); overflow-y: auto; overscroll-behavior: contain; }
+  .links.open { animation: menu-in var(--t-base) var(--ease); }
+  .links a:not(.btn) { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+  .links .caret { display: none; }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+/* Products menu, wider than 980 px: fades in, and out a little faster after a short grace for a pointer
+   that slips off; the caret turns while it is open; Escape hides it (main.js sets .shut) */
+@media (min-width: 981px) {
+  .menu {
+    display: grid; visibility: hidden; opacity: 0; transform: translateY(-4px);
+    transition: opacity var(--t-fast) var(--ease-in), transform var(--t-fast) var(--ease-in), visibility 0s linear var(--t-fast);
+  }
+  .drop:hover .menu, .drop:focus-within .menu {
+    visibility: visible; opacity: 1; transform: none;
+    transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease), visibility 0s;
+  }
+  .drop.shut .menu { visibility: hidden; opacity: 0; transition: none; }
+  .caret { border-width: 1.6px; transition: transform var(--t-base) var(--ease); }
+  .drop:hover .caret, .drop:focus-within .caret { transform: rotate(225deg) translateY(3px); }
+  .drop.shut .caret { transform: rotate(45deg) translateY(-3px); }
+}
+/* the same bar on a touch screen wider than 980 px (a tablet held sideways): 44 px targets, same look */
+@media (min-width: 981px) and (pointer: coarse) {
+  .links > a:not(.btn), .drop > a { padding-top: 13px; padding-bottom: 13px; }
+  .menu a, .menu a.plug { padding-top: 12px; padding-bottom: 12px; }
+}
+
+/* Buttons and text links (nav). Ghost links start on the column edge; on phones the red button keeps its own
+   width, so a short pair shares one line; the red button's hover shows only where a pointer can hover; a press
+   answers within 100 ms; the chevron moves by transform, so nothing reflows. This group overrides the old
+   chevron margin-left on hover and the phone rule .cta-row .btn-accent { width: 100%; }. */
+.btn { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-base) var(--ease); }
+.btn:active { transition-duration: var(--t-press); }
+.btn-ghost { padding-left: 0; padding-right: 0; }
+.btn-ghost:active, .tlink:active { opacity: .6; }
+.cta-row { gap: var(--space-xs) var(--space-lg); }
+@media (max-width: 640px) { .cta-row .btn-accent { width: auto; } }
+@media (hover: none) { .btn-accent:hover:not(:active) { background: var(--red); transform: none; } }
+.btn-ghost::after, .tlink::after, .more::after { transition: translate var(--t-base) var(--ease); }
+.btn-ghost:hover::after, .tlink:hover::after, a:hover > .more::after, a:hover > div > .more::after { margin-left: 7px; translate: 4px 0; }
+/* links inside a sentence, a spec row or a table cell: red and underlined, without the chevron that marks
+   standalone links; the breadcrumb and the footer's address and Credits links get the underline too */
+:is(.spec, td) a { color: var(--red); text-decoration: underline; }
+:is(.spec, td) a::after { content: none; }
+:is(.spec, td) a:hover, .crumb a:hover { color: var(--red-deep); }
+.crumb a, .foot .addr a, .legal a { text-decoration: underline; }
+.foot .addr a:hover, .legal a:hover { color: var(--ink); }
+
+/* Product cards (nav): the lift and the photo zoom only where a pointer can hover, a short press, shared timing */
+.prod { transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease); }
+.prod-img { transition: transform var(--t-slow) var(--ease); }
+@media (hover: none) {
+  .prod:hover:not(:active) { transform: none; box-shadow: none; }
+  .prod:hover:not(:active) .prod-img { transform: none; }
+}
+.prod:active { transform: scale(.99); box-shadow: none; transition-duration: var(--t-press); }
+
+/* Reduced motion (nav). The simulation frames and the home slider keep playing (owner's decision 4); the motion
+   around them stops: the entrance rise, hover lifts and zoom, the chevron nudge, the menu slide, the burger turn.
+   Kept last among the nav rules: it must follow the transitions declared above. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo.anim, .links.open { animation: none; }
+  .btn-accent:hover:not(:active), .prod:hover:not(:active), .prod:hover .prod-img, .menu { transform: none; }
+  .btn-ghost:hover::after, .tlink:hover::after, a:hover > .more::after, a:hover > div > .more::after { translate: none; }
+  .btn, .prod, .prod-img, .btn-ghost::after, .tlink::after, .more::after, .burger span, .caret { transition: none; }
+}
+
+/* Products menu labels (nav): the heads and the one-word descriptions at 12 px, the floor for text (T6, system open question) */
+.menu-head, .menu span { font-size: var(--fs-12); }
+
+/* Home hero slider: one 16:10 frame at every width. The six slides and a dark backdrop share one grid cell, so
+   they cross-fade in place and can no longer stack on phones; the process tabs sit on white under the frame,
+   one row from about 660 px up, so they cover none of the frames' own labels. */
+.hero .hero-photo.slides {
+  display: grid; aspect-ratio: auto; margin-top: var(--head-gap);
+  overflow: visible; border-radius: 0; background: none;
+}
+.hero .hero-photo.slides::before { content: ""; grid-area: 1 / 1; border-radius: var(--r-lg); background: var(--frame); }
+.hero .hero-photo.slides > .slide {
+  grid-area: 1 / 1; position: static; display: block; width: 100%; height: auto; max-height: none;
+  aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-lg);
+}
+.hero .hero-photo.slides > .slide-tabs {
+  grid-area: 2 / 1; justify-self: center; position: static; transform: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs);
+  max-width: 100%; margin-top: var(--space-sm); padding: var(--space-2xs);
+  border-radius: var(--r); background: var(--mist);
+}
+.slide-tab { color: var(--grey-strong); }
+.slide-tab:hover { color: var(--ink); }
+.slide-tab.is-on { background: var(--red); color: var(--white); }
+@media (max-width: 640px) { .hero .hero-photo.slides > .slide-tabs { row-gap: var(--space-xs); } }
+
+/* Tables: text and rules flush with the column edges, and no forced 720 px width, at every width. On phones each
+   row stacks: the benchmark (or photograph), the quantity (or author) in grey, then the values in the columns
+   of one header line (three for benchmarks, two for credits): every column on screen, no sideways scrolling. */
+.table-wrap {
+  margin-top: var(--head-gap); padding: 0 var(--space-xs);
+  margin-left: calc(-1 * var(--space-xs)); margin-right: calc(-1 * var(--space-xs));
+}
+.wrap > .table-wrap:first-child { margin-top: 0; }
+.table-wrap table { min-width: 0; }
+.table-wrap :is(th, td):first-child { padding-left: 0; }
+.table-wrap :is(th, td):last-child { padding-right: 0; }
+@media (max-width: 640px) {
+  .table-wrap { overflow: visible; }
+  .table-wrap table, .table-wrap thead, .table-wrap tbody { display: block; }
+  .table-wrap tr {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-sm);
+    padding: var(--space-sm) 0; border-bottom: 1px solid var(--line);
+  }
+  .table-wrap.credits tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table-wrap thead tr { padding: 0 0 var(--space-xs); border-bottom-color: var(--ink); }
+  .table-wrap :is(th, td) { padding: 0; border: 0; text-align: left; }
+  .table-wrap th:nth-child(-n+2) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .table-wrap td:nth-child(-n+2) { grid-column: 1 / -1; }
+  .table-wrap td:nth-child(2) { margin-bottom: var(--space-2xs); font-size: var(--fs-14); color: var(--grey); }
+  .table-wrap td.r { white-space: normal; }
+  .table-wrap .pill { white-space: nowrap; }
+}
+
+/* Contact form: a field edge you can see (--control, 3.6:1 on white). Focus is a 2 px red ring outside the
+   field and an error a 2 px red edge inside it, so a focused field and a wrong one never look alike; the
+   confirmation line is ink, not the error red. */
+.form input, .form select, .form textarea { border-color: var(--control); }
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: 2px solid var(--red); outline-offset: 2px; border-color: var(--control); box-shadow: none;
+}
+.form.tried :invalid, .form :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red);
+}
+.form-note.ok { color: var(--ink); }
+
+/* Review fixes, 2026-12-01: each found by one independent reviewer and re-measured by a second */
+
+/* Commands in the narrow feature card: each fits its line or wraps at a space, never inside --example */
+.feat .code { font-size: var(--fs-12); padding: var(--space-md); }
+
+/* A hyphenated term stays whole when a balanced or pretty line break would split it */
+.nw { white-space: nowrap; }
+
+/* SiM2Pro page, four product cards in one row: from 981 to 1066 px some labels fit beside the name and some
+   do not, so every label sits under its name and the card texts start at one height */
+@media (min-width: 981px) and (max-width: 1066px) { .prod-grid:not(.two-col) .prod h3 small { flex-basis: 100%; } }
+
+/* Benchmark IDs and step numbers keep equal-width digits, so the names and titles after them line up */
+td b, .pipe .num { font-variant-numeric: tabular-nums; }
+
+/* Contact form: the empty status line takes no room until it has something to say; 'optional' at 12 px */
+.form-note:empty { position: absolute; }
+.form small { font-size: var(--fs-12); }
+
+/* HTPro coupling labels below 390 px: 22 of 560 viewBox units, so they stay 12 px or more down to 360 px */
+@media (max-width: 389px) { .t-label { font-size: 22px; } }
+
+/* Phones: the footer phone and email links get 44 px rows like the footer nav; the benchmark tables get a
+   narrower Error column, so each value keeps its unit on its line down to about 355 px */
+@media (max-width: 640px) {
+  .foot .addr a { display: inline-flex; align-items: center; min-height: 44px; }
+  .table-wrap:not(.credits) tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 5.25rem; }
+}
+
+/* Home slider tabs: when one row does not fit (663 px and below), at most three per row, none left alone */
+@media (max-width: 663px) { .hero .hero-photo.slides > .slide-tabs { max-width: min(100%, 24rem); } }
+
+/* Phones: the footer's brand and Credits links get 44 px tap areas like the other footer links, from an
+   invisible layer over each link, so nothing moves and the focus ring stays around the text */
+@media (max-width: 640px) {
+  .foot .brand, .legal a { position: relative; }
+  .foot .brand::before, .legal a::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; translate: 0 -50%; }
+}
+
+/* A no-break term inside a spec value keeps the value's own type (.spec span is the row label's style) */
+.spec .nw { font-size: inherit; font-weight: inherit; color: inherit; }

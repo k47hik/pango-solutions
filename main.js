@@ -8,26 +8,118 @@ document.querySelectorAll(".mail-link").forEach((a) => {
   a.href = "mailto:" + CONTACT_EMAIL;
 });
 
-// Mobile menu
+// Tables: on phones styles.css lays each table row out as a grid, and some browsers then stop announcing a
+// table. Stating the roles keeps the rows and their column headers announced at every width.
+document.querySelectorAll(".table-wrap table").forEach((table) => {
+  table.setAttribute("role", "table");
+  table.querySelectorAll("thead, tbody").forEach((group) => group.setAttribute("role", "rowgroup"));
+  table.querySelectorAll("tr").forEach((row) => row.setAttribute("role", "row"));
+  table.querySelectorAll("th").forEach((cell) => cell.setAttribute("role", "columnheader"));
+  table.querySelectorAll("td").forEach((cell) => cell.setAttribute("role", "cell"));
+});
+
+// Phone menu (980 px and below). The button comes before the links, so Tab goes from it into the open menu.
+// Escape closes the menu and puts focus back on the button; a chosen link, a tap outside the header, or focus
+// moving on past the menu closes it too.
 const burger = document.getElementById("burger");
 const links = document.getElementById("links");
-burger.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
+const menuOpen = () => links.classList.contains("open");
+function setMenu(open) {
+  links.classList.toggle("open", open);
   burger.setAttribute("aria-expanded", String(open));
+}
+burger.addEventListener("click", () => setMenu(!menuOpen()));
+links.addEventListener("click", (e) => {
+  if (menuOpen() && e.target.closest("a")) setMenu(false);
+});
+function leaveMenu(e) {
+  const to = e.relatedTarget;
+  if (menuOpen() && to && to !== burger && !links.contains(to)) setMenu(false);
+}
+links.addEventListener("focusout", leaveMenu);
+burger.addEventListener("focusout", leaveMenu);
+document.addEventListener("pointerdown", (e) => {
+  if (menuOpen() && !e.target.closest(".nav")) setMenu(false);
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) setMenu(false); // never come Back to an open menu
+});
+
+// Skip link: <main> takes focus only when the skip link sends it there, so a click on its text does not
+// pull focus (and the next Tab) back to the top of the page.
+const skipTarget = document.getElementById("main");
+document.querySelector(".skip").addEventListener("click", () => {
+  skipTarget.setAttribute("tabindex", "-1");
+  skipTarget.addEventListener("blur", () => skipTarget.removeAttribute("tabindex"), { once: true });
+});
+// A click or tap inside <main> drops that tabindex first, so focus leaves <main> and the next Tab goes on
+// from the click point, not from the top of the content.
+skipTarget.addEventListener("pointerdown", () => skipTarget.removeAttribute("tabindex"));
+
+// Products menu (wider than 980 px): it opens on hover or focus. Escape hides it until the pointer and the
+// focus have both left it (styles.css: .drop.shut): moving only one of them away does not bring it back.
+const wide = window.matchMedia("(min-width: 981px)");
+const drops = [...document.querySelectorAll(".drop")];
+drops.forEach((drop) => {
+  drop.addEventListener("mouseleave", () => {
+    if (!drop.contains(document.activeElement)) drop.classList.remove("shut");
+  });
+  drop.addEventListener("focusout", (e) => {
+    if (!drop.contains(e.relatedTarget) && !drop.matches(":hover")) drop.classList.remove("shut");
+  });
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (menuOpen()) {
+    setMenu(false);
+    burger.focus();
+    return;
+  }
+  if (!wide.matches) return;
+  drops.forEach((drop) => {
+    if (!drop.matches(":hover, :focus-within")) return;
+    drop.classList.add("shut");
+    if (drop.contains(document.activeElement)) drop.querySelector("a").focus();
+  });
 });
 
 // Contact form: no server, it opens the visitor's email app with the message filled in.
 const form = document.getElementById("form");
 if (form) {
   const note = document.getElementById("form-note");
+  const asks = { name: "your name", email: "a valid email", case: "a few lines about the case" };
+  const needed = [...form.querySelectorAll("[required]")];
+  // Mark each wrong field (aria-invalid, described by the note) and name only those fields in the note.
+  const check = () => {
+    const missing = [];
+    needed.forEach((el) => {
+      if (el.checkValidity()) {
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+      } else {
+        el.setAttribute("aria-invalid", "true");
+        el.setAttribute("aria-describedby", "form-note");
+        missing.push(asks[el.name]);
+      }
+    });
+    const last = missing.pop();
+    const text = last ? `Please fill in ${missing.length ? missing.join(", ") + " and " : ""}${last}.` : "";
+    note.classList.remove("ok");
+    if (note.textContent !== text) note.textContent = text; // the status region speaks only when the words change
+    return !last;
+  };
+  // Once a send has been tried, every change re-checks, so a fixed field loses its mark at once.
+  form.addEventListener("input", () => {
+    if (form.classList.contains("tried")) check();
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     form.classList.add("tried");
-    if (!form.checkValidity()) {
-      note.textContent = "Please fill in your name, a valid email and a few lines about the case.";
+    if (!check()) {
       form.reportValidity();
       return;
     }
+    note.classList.add("ok"); // the line below is a confirmation, shown in ink
     const d = new FormData(form);
     const subject = `Enquiry: ${d.get("topic")}`;
     const body = [
@@ -55,62 +147,90 @@ function makePlayer(img) {
   const count = Number(data.frames);
   const slow = Number(data.slow || 0);
   const url = (k) => `${data.base}${String(k).padStart(3, "0")}.webp`;
-  const frames = [];
+  const AHEAD = 24; // frames a slide waiting its turn loads: a little more than its 2 s on screen
+  const frames = []; // an Image once loaded, null if the file failed
   let at = 0;
   let timer = 0;
   let on = false;
-  let started = false;
+  let mode = "none"; // "all" while it plays, "start" while it waits its turn, "none" once stopped
+  let next = 0; // the next frame to ask for
+  let busy = false;
 
-  function load(k) {
-    if (k >= count) return;
+  // One request at a time, as before. A playing run loads to its end, a waiting one only its first frames,
+  // and a stopped one asks for nothing more, so a figure off screen stops using the visitor's data.
+  function load() {
+    if (busy || next >= count || mode === "none" || (mode === "start" && next > at + AHEAD)) return;
+    busy = true;
+    const k = next++;
     const im = new Image();
     im.onload = () => {
       frames[k] = im;
-      load(k + 1);
+      busy = false;
+      load();
     };
-    im.onerror = () => load(k + 1);
+    im.onerror = () => {
+      frames[k] = null;
+      busy = false;
+      load();
+    };
     im.src = url(k);
   }
 
   function tick() {
     clearTimeout(timer);
     if (!on) return;
-    const next = (at + 1) % count;
-    if (frames[next]) {
-      at = next;
-      img.src = frames[at].src;
+    const n = (at + 1) % count;
+    if (frames[n] !== undefined) {
+      at = n;
+      if (frames[at]) img.src = frames[at].src;
     }
     timer = setTimeout(tick, at === count - 1 ? 1400 : at >= count - slow ? 240 : 95);
   }
 
   return {
     fetch() {
-      if (!started) {
-        started = true;
-        load(0);
-      }
+      if (mode === "none") mode = "start";
+      load();
     },
     play() {
-      this.fetch();
+      mode = "all";
+      load();
       on = true;
       tick();
     },
     stop() {
+      mode = "none";
       on = false;
       clearTimeout(timer);
     },
   };
 }
 
-// Run `show(true)` while the figure is on screen and `show(false)` while it is not. The observer is
-// not relied on alone: some embedded browsers never fire it.
+// Run `show(true)` while the figure is on screen and `show(false)` while it is not. The observer decides; the
+// 2.5 s timer is only for embedded browsers whose observer never reports, and its first report cancels it.
 function whileVisible(fig, show) {
-  let seen = fig.getBoundingClientRect().top < window.innerHeight + 300;
+  let fallback = 0;
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver((e) => show(e[0].isIntersecting), { rootMargin: "300px" }).observe(fig);
+    new IntersectionObserver(
+      (entries) => {
+        clearTimeout(fallback);
+        show(entries[entries.length - 1].isIntersecting);
+      },
+      { rootMargin: "300px" }
+    ).observe(fig);
   }
-  if (seen) show(true);
-  else setTimeout(() => show(true), 2500);
+  if (fig.getBoundingClientRect().top < window.innerHeight + 300) show(true);
+  else {
+    // A tab opened in the background: its observer first reports when the tab is shown, so the timer starts the
+    // figure only after a whole 2.5 s on screen without a report.
+    let seen = !document.hidden;
+    const late = () => {
+      if (seen && !document.hidden) return show(true);
+      seen = !document.hidden;
+      fallback = setTimeout(late, 2500);
+    };
+    fallback = setTimeout(late, 2500);
+  }
 }
 
 // A single animation.
@@ -146,21 +266,25 @@ document.querySelectorAll("figure.slides").forEach((fig) => {
   function show(k) {
     players[now].stop();
     slides[now].classList.remove("is-on");
-    tabs[now] && tabs[now].classList.remove("is-on");
     now = (k + slides.length) % slides.length;
     slides[now].classList.add("is-on");
-    tabs[now] && tabs[now].classList.add("is-on");
+    // The red tab and its pressed state follow the slide on screen.
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle("is-on", i === now);
+      tab.setAttribute("aria-pressed", String(i === now));
+    });
     if (visible && wanted) players[now].play();
-    players[(now + 1) % slides.length].fetch(); // have the next one ready
+    players[(now + 1) % slides.length].fetch(); // have the start of the next one ready
   }
 
   function run() {
     clearInterval(timer);
     if (!visible || !wanted) {
-      players[now].stop();
+      players.forEach((p) => p.stop()); // the next slide's start too: off screen, no frame requests
       return;
     }
     players[now].play();
+    players[(now + 1) % slides.length].fetch();
     timer = setInterval(() => show(now + 1), every);
   }
 
@@ -314,18 +438,20 @@ document.querySelectorAll("figure.tetra").forEach((fig) => {
     links.forEach((l, i) => l.li.classList.toggle("is-on", i === active));
   }
 
+  // Reduced motion: the drawing holds still and the pulse stops; the lit coupling still changes every 2.6 s.
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   function frame(now) {
     if (!running) return;
     const dt = last ? Math.min(now - last, 100) : 16;
     last = now;
-    angle += dt * 0.00026; // one turn in about 24 s
+    if (!still.matches) angle += dt * 0.00026; // one turn in about 24 s
     since += dt;
     if (since > 2600) {
       since = 0;
       active = (active + 1) % links.length;
       mark();
     }
-    draw((since % 1300) / 1300);
+    draw(still.matches ? null : (since % 1300) / 1300);
     requestAnimationFrame(frame);
   }
 

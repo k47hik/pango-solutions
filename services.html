@@ -7,15 +7,16 @@
 <meta name="description" content="Engineering services from Pango Solutions: nonlinear FE analysis, manufacturing simulation, multiscale material modelling, CFD, optimisation, CAD, training and physical testing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8f9ad733c2">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html" aria-label="Pango Solutions home">
+    <a class="brand" href="index.html" aria-label="SiM2Pro by Pango Solutions, home">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
         <defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6961"/><stop offset=".55" stop-color="#ff453a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
         <rect x="1" y="1" width="30" height="30" rx="7" fill="#1d1d1f"/>
@@ -24,6 +25,7 @@
       </svg>
       <span class="wm">SiM<b>2</b>Pro <small>by Pango Solutions</small></span>
     </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     <nav class="links" id="links" aria-label="Main">
       <a href="index.html">Home</a>
       <div class="drop">
@@ -42,11 +44,10 @@
       <a href="learn.html">Learn</a>
       <a class="btn btn-accent nav-cta" href="contact.html">Contact</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="phero">
   <div class="wrap">
     <h1>No time to run it yourself? <em>Send us the case.</em></h1>
@@ -112,11 +113,11 @@
 <section class="sec">
   <div class="wrap">
     <h2>Four steps, <em>no surprises.</em></h2>
-    <ol class="steps">
+    <ol class="pipe four">
       <li><span class="num">01</span><h3>Send the case</h3><p>Geometry, material, process, and the question you need answered.</p></li>
       <li><span class="num">02</span><h3>We scope it</h3><p>What data is needed, what the model covers, and what it does not.</p></li>
       <li><span class="num">03</span><h3>We model and check</h3><p>The study, with a mesh check and a comparison where a reference exists.</p></li>
-      <li><span class="num">04</span><h3>You keep the model</h3><p>A report, the result files, and the script that re-runs the study.</p></li>
+      <li><span class="num">04</span><h3>You keep the model</h3><p>A report, the result files, and the script that <span class="nw">re-runs</span> the study.</p></li>
     </ol>
   </div>
 </section>
@@ -152,6 +153,6 @@
   <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=0f94e7c8f7"></script>
 </body>
 </html>
