@@ -1,5 +1,5 @@
 // The one place to set the address the contact form and the footer use.
-const CONTACT_EMAIL = "m2pro.engg@gmail.com";
+const CONTACT_EMAIL = "info@pangoinds.com";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
