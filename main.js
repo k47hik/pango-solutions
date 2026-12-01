@@ -100,6 +100,22 @@ if (form) {
   fitCase();
   document.fonts?.ready.then(fitCase); // measured again in the web font
   window.addEventListener("resize", fitCase);
+  // Tab in the empty box takes the example as real text, with the name and company already typed above;
+  // the next Tab moves on as usual.
+  caseBox.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.shiftKey || caseBox.value) return;
+    e.preventDefault();
+    const name = form.elements.name.value.trim();
+    const company = form.elements.company.value.trim();
+    const sign = [name || "[Name]", company].filter(Boolean).join(", ");
+    caseBox.value = caseBox.placeholder.replace("[Name], [Company]", sign);
+    caseBox.style.height = "";
+    caseBox.style.height = caseBox.scrollHeight + caseBox.offsetHeight - caseBox.clientHeight + "px";
+    const at = caseBox.value.indexOf("[Name]");
+    if (at >= 0) caseBox.setSelectionRange(at, at + 6); // still to fill in: selected, ready to type over
+    else caseBox.setSelectionRange(caseBox.value.length, caseBox.value.length);
+    caseBox.dispatchEvent(new Event("input", { bubbles: true }));
+  });
   // Mark each wrong field (aria-invalid, described by the note) and name only those fields in the note.
   const check = () => {
     const missing = [];

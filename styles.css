@@ -813,3 +813,6 @@ td b, .pipe .num { font-variant-numeric: tabular-nums; }
 
 /* Contact form: the spam trap field is never shown */
 .form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Contact form: the Tab hint only where there is a keyboard to press it */
+@media (hover: none) { .form .tab-hint { display: none; } }
