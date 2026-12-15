@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css?v=f86536f548">
+<link rel="stylesheet" href="styles.css?v=c7bd75c702">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,8 @@
           <a class="plug" href="htpro.html"><b>HTPro</b><span>Heat treatment</span></a>
           <a class="plug" href="metapro.html"><b>MetaPro</b><span>Metallurgy</span></a>
           <a class="plug" href="matpro.html"><b>MatPro</b><span>Composites</span></a>
+          <p class="menu-head">Separate application</p>
+          <a href="mat2pro.html"><b>Mat2Pro</b><span>CALPHAD thermodynamics</span></a>
         </div>
       </div>
       <a href="services.html">Services</a>
@@ -68,7 +70,7 @@
     <img class="stage-anim slide" data-name="Fluid flow" data-frames="54" data-base="assets/cfd/f" data-slow="0" src="assets/cfd-poster.jpg" width="1600" height="1000" alt="Flow in a lid-driven cavity solved with OpenFOAM" loading="lazy">
     <div class="slide-tabs" role="group" aria-label="Choose a process"><button type="button" class="slide-tab is-on" aria-pressed="true" data-go="0">Welding</button><button type="button" class="slide-tab" aria-pressed="false" data-go="1">Heat treatment</button><button type="button" class="slide-tab" aria-pressed="false" data-go="2">Thermodynamics</button><button type="button" class="slide-tab" aria-pressed="false" data-go="3">Microstructure</button><button type="button" class="slide-tab" aria-pressed="false" data-go="4">Composites</button><button type="button" class="slide-tab" aria-pressed="false" data-go="5">Fluid flow</button></div>
   </figure>
-  <p class="wrap fine anim-note hero-note">Demonstrations with assumed data. Thermodynamics is OpenCalphad's result, run through a separate tool while SiM2Pro's CALPHAD interface is in development. Microstructure is MMSP's, a separate study, not part of MetaPro. Fluid flow is OpenFOAM's cavity tutorial.</p>
+  <p class="wrap fine anim-note hero-note">Demonstrations with assumed data. Thermodynamics is OpenCalphad's result, run in Mat2Pro, our separate CALPHAD application, while SiM2Pro's own CALPHAD interface is in development. Microstructure is MMSP's, a separate study, not part of MetaPro. Fluid flow is OpenFOAM's cavity tutorial.</p>
 </section>
 
 <section class="sec">
@@ -145,16 +147,16 @@
     </div>
     <nav aria-label="Products">
       <b>Products</b>
-      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a>
+      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a><a href="mat2pro.html">Mat2Pro</a>
     </nav>
     <nav aria-label="Company">
       <b>Company</b>
       <a href="services.html">Services</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a>
     </nav>
   </div>
-  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
+  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenCalphad, OpenFOAM, pycalphad, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js?v=a7c7367560"></script>
+<script src="main.js?v=1c5e8830fc"></script>
 </body>
 </html>

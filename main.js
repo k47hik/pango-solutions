@@ -203,6 +203,8 @@ function makePlayer(img) {
   const data = img.dataset.frames ? img.dataset : img.closest("figure").dataset;
   const count = Number(data.frames);
   const slow = Number(data.slow || 0);
+  const step = Number(data.ms || 95); // ms a frame stays; a slow replay (a conversation) sets data-ms
+  const hold = Number(data.hold || 1400); // ms on the last frame
   const url = (k) => `${data.base}${String(k).padStart(3, "0")}.webp`;
   const AHEAD = 24; // frames a slide waiting its turn loads: a little more than its 2 s on screen
   const frames = []; // an Image once loaded, null if the file failed
@@ -241,7 +243,7 @@ function makePlayer(img) {
       at = n;
       if (frames[at]) img.src = frames[at].src;
     }
-    timer = setTimeout(tick, at === count - 1 ? 1400 : at >= count - slow ? 240 : 95);
+    timer = setTimeout(tick, at === count - 1 ? hold : at >= count - slow ? Math.max(240, step) : step);
   }
 
   return {

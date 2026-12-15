@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mat2Pro, CALPHAD thermodynamics with Claude | Pango Solutions</title>
+<meta name="description" content="Mat2Pro is our desktop CALPHAD application: phase diagrams, equilibria and solidification with OpenCalphad and pycalphad, a library of more than 3,500 databases, OpenFOAM solidification models, and Claude as a chatbot over MCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="stylesheet" href="styles.css?v=c7bd75c702">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html" aria-label="SiM2Pro by Pango Solutions, home">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6961"/><stop offset=".55" stop-color="#ff453a"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#1d1d1f"/>
+        <path d="M9.5 12 C9.5 5 22.5 5 22.5 12 C22.5 16 13.5 19 9.5 24.5 L22.5 24.5" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#1d1d1f" stroke="#ffffff" stroke-width="1.5"><circle cx="9.5" cy="12" r="2.1"/><circle cx="22.5" cy="12" r="2.1"/><circle cx="9.5" cy="24.5" r="2.1"/><circle cx="22.5" cy="24.5" r="2.1"/></g>
+      </svg>
+      <span class="wm">SiM<b>2</b>Pro <small>by Pango Solutions</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="drop">
+        <a href="products.html" aria-current="page">Products <span class="caret" aria-hidden="true"></span></a>
+        <div class="menu">
+          <p class="menu-head">Platform</p>
+          <a href="sim2pro.html"><b>SiM2Pro</b><span>Finite element software</span></a>
+          <p class="menu-head">Plugins for SiM2Pro</p>
+          <a class="plug" href="weldpro.html"><b>WeldPro</b><span>Welding</span></a>
+          <a class="plug" href="htpro.html"><b>HTPro</b><span>Heat treatment</span></a>
+          <a class="plug" href="metapro.html"><b>MetaPro</b><span>Metallurgy</span></a>
+          <a class="plug" href="matpro.html"><b>MatPro</b><span>Composites</span></a>
+          <p class="menu-head">Separate application</p>
+          <a href="mat2pro.html"><b>Mat2Pro</b><span>CALPHAD thermodynamics</span></a>
+        </div>
+      </div>
+      <a href="services.html">Services</a>
+      <a href="learn.html">Learn</a>
+      <a class="btn btn-accent nav-cta" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="phero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="crumb"><a href="products.html">Products</a> / Mat2Pro</p>
+      <h1>Mat2Pro. <em>Thermodynamics of your alloy, on your desk.</em></h1>
+      <p class="lede">Our desktop application for CALPHAD: phase diagrams, equilibria and solidification paths from your own databases, with two solvers and Claude to ask in plain words.</p>
+      <div class="cta-row"><a class="btn btn-accent" href="contact.html">Ask about Mat2Pro</a><a class="btn btn-ghost" href="products.html">All products</a></div>
+      <p class="fine">Mat2Pro is a separate application, not a plugin for SiM2Pro. It is not MatPro, our composites product.</p>
+    </div>
+    <div class="hero-media">
+    <figure class="hero-photo anim" data-frames="41" data-base="assets/mat2pro-dendrite/f" data-slow="6">
+      <img class="stage-anim" src="assets/mat2pro-dendrite-poster.jpg" width="1600" height="1000" alt="A crystal of a pure metal growing four arms into undercooled liquid, with the liquid temperature around it and the reach of the crystal against time, simulated in Mat2Pro with the dendriteFoam phase-field solver" fetchpriority="high">
+    </figure>
+      <p class="fine anim-note">A real Mat2Pro run: dendriteFoam, a phase-field model of a pure metal at 260 K undercooling, solved in OpenFOAM v2012. One quarter is computed and mirrored. It is a 2D teaching model, not a validated casting simulation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>One alloy, <em>every workspace.</em></h2>
+    <p class="sub">Choose the database and composition once. Each workspace reads the same alloy, and every result goes to one History, yours and Claude's.</p>
+    <ol class="pipe four">
+      <li><span class="num">01</span><h3>Thermodynamics</h3><p>Equilibria at a point, property diagrams, binary and ternary phase diagrams, Gibbs energy curves.</p></li>
+      <li><span class="num">02</span><h3>Solidification</h3><p>Scheil and equilibrium freezing paths, the phases that form, and the heat released.</p></li>
+      <li><span class="num">03</span><h3>Alloy design</h3><p>Maps across many compositions, with a Gaussian-process model to fill the gaps.</p></li>
+      <li><span class="num">04</span><h3>Simulation</h3><p>Solidification models in OpenFOAM, fed with data from the calculation.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>Scheil or equilibrium. <em>See the gap.</em></h2>
+    <p class="sub">An Al-Si-Cu casting alloy of the ADC12 type, frozen both ways. Without diffusion in the solid, the last liquid lasts 29 K below the equilibrium solidus. That gap is the segregation an anneal has to remove.</p>
+  </div>
+  <figure class="wrap shot wide-shot"><img loading="lazy" src="assets/mat2pro-solidification.webp" width="1600" height="1000" alt="Mat2Pro's Solidification workspace: the freezing curve of an Al-10.8Si-2.5Cu-0.8Fe-0.2Mn-0.2Mg alloy by Scheil and by the lever rule, from 580 to 500 degrees Celsius, with the seven phases that form, calculated with OpenCalphad and database cost507R"></figure>
+  <p class="wrap fine anim-note">A screenshot of Mat2Pro. The run was started by Claude through MCP, tagged "Claude" in History, and calculated with OpenCalphad, database cost507R.</p>
+</section>
+
+<section class="sec dark compact center" id="claude">
+  <div class="wrap">
+    <h2>Ask Claude. <em>It calculates in Mat2Pro.</em></h2>
+    <p class="sub">The Chatbot panel runs Claude Code with Mat2Pro's MCP server. Claude finds a database, runs the calculation with Mat2Pro's own solvers, and the result lands in History beside yours.</p>
+  </div>
+  <figure class="wrap hero-photo anim" data-frames="24" data-base="assets/mat2pro-chat/f" data-ms="1100" data-hold="6000">
+    <img class="stage-anim" src="assets/mat2pro-chat-poster.jpg" width="1600" height="1000" alt="Mat2Pro with the Chatbot open: asked how to refine molten copper, Claude explains fire refining and electrorefining, then draws the copper-oxygen phase diagram, which opens in the Thermodynamics workspace" loading="lazy">
+  </figure>
+  <p class="wrap fine anim-note">A real conversation from 14 December 2026, replayed in the real Mat2Pro window: the words and tool calls are Claude's own, and the Cu-O diagram is the run it made (Magnusson &amp; Frisk 2014 database, OpenCalphad). The replay is slowed to be read.</p>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Tools Claude <em>can call.</em></h2>
+      <p class="sub">Mat2Pro ships a Model Context Protocol server. Connect Claude Code or Claude Desktop to it, and Claude works with the same library and solvers you use.</p>
+      <ul class="ticks">
+        <li><b>list_databases</b>: search the library by element and phase</li>
+        <li><b>calculate_equilibrium</b>, <b>property_diagram</b>, <b>phase_diagram</b>, <b>gibbs_energy_curves</b></li>
+        <li><b>solidification</b>: Scheil and equilibrium freezing of one alloy</li>
+        <li><b>material_card</b> and <b>alloy_map</b> for simulations and design</li>
+        <li>Start, follow and stop OpenFOAM simulations</li>
+        <li>Read back earlier runs, including yours</li>
+      </ul>
+    </div>
+    <figure class="plot"><img loading="lazy" src="assets/mat2pro-mcp.webp" width="720" height="560" alt="Mat2Pro's MCP dialog: the command that registers the server with Claude Code, the configuration for Claude Desktop, and the list of tools Claude receives"></figure>
+  </div>
+</section>
+
+<section class="sec dark compact center" id="casting">
+  <div class="wrap">
+    <h2>Ask for a casting. <em>Claude runs it.</em></h2>
+    <p class="sub">"Simulate an Al-4Cu casting freezing from one cooled wall." Claude made a material card from an Al-Cu database, started an OpenFOAM freezing run with it, and read the result back: solid after 15.1 s, with aluminium and the eutectic θ phase.</p>
+  </div>
+  <figure class="wrap hero-photo anim" data-frames="19" data-base="assets/mat2pro-chat-casting/f" data-ms="1100" data-hold="6000">
+    <img class="stage-anim" src="assets/mat2pro-chat-casting-poster.jpg" width="1600" height="1000" alt="Mat2Pro's Simulation workspace and Chatbot: Claude makes an Al-4Cu material card, starts the freezing simulation, and reports the freezing time, cooling rate and phases" loading="lazy">
+  </figure>
+  <p class="wrap fine anim-note">A real Claude Code turn of 15 December 2026, run with Mat2Pro's own Chatbot settings and replayed in the real Mat2Pro window, slowed to be read.</p>
+  <figure class="wrap hero-photo anim" data-frames="35" data-base="assets/mat2pro-casting/f" data-slow="4">
+    <img class="stage-anim" src="assets/mat2pro-casting-poster.jpg" width="1600" height="1000" alt="Temperature, freezing front and melt flow in a 20 mm square Al-4Cu casting cooled from its left wall, from Claude's run in Mat2Pro" loading="lazy">
+  </figure>
+  <p class="wrap fine anim-note">The fields of that run, read from its OpenFOAM files: freezeFoam, 2D on 30 x 30 cells, liquidus, solidus and latent heat from the alcu-25fan database with OpenCalphad. Density, viscosity and conductivity are estimated, as Claude said. A quick model, not a validated casting simulation.</p>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Two solvers. <em>Thousands of databases.</em></h2>
+      <p class="sub">Each calculation runs with OpenCalphad or pycalphad, or picks the one that reads the database. The library checks every file with both.</p>
+      <ul class="ticks">
+        <li>A library of more than 3,500 databases, searchable by element, phase and citation</li>
+        <li>At the last full check, OpenCalphad read 3,380 and pycalphad 3,422</li>
+        <li>Where both read a database, their results agreed for 3,339 and differed for 25</li>
+        <li>Add your own TDB files; each database keeps its own licence</li>
+      </ul>
+    </div>
+    <div class="spec">
+      <div><span>Solvers</span><b>OpenCalphad 6, pycalphad 0.12</b></div>
+      <div><span>Simulation</span><b>OpenFOAM v2012: dendrite growth, freezing of a casting, mixing of two liquids</b></div>
+      <div><span>Also</span><b>Heat treatment, alloy grades, material properties, literature search</b></div>
+      <div><span>Runs on</span><b>Windows desktop; simulations need Docker</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>What it <em>does not</em> claim.</h2>
+    <ul class="ticks">
+      <li>Results are only as good as the database used.</li>
+      <li>Hot-cracking indices rank alloys; they do not predict cracks.</li>
+      <li>Transport properties are estimates.</li>
+      <li>The simulations are 2D and laminar. They do not replace a validated process simulation.</li>
+    </ul>
+    <p class="fine">Built on OpenCalphad (GPL-3), pycalphad and scheil (MIT), OpenFOAM v2012 (GPL-3) and scikit-learn, the work of their own authors. See <a href="credits.html">Credits</a>.</p>
+  </div>
+</section>
+
+<section class="sec cta band">
+  <div class="wrap band-in">
+    <div>
+      <h2>Tell us about <em>your part.</em></h2>
+      <p class="sub">The part, the process, the question. We reply with what a study would take and what it would show.</p>
+    </div>
+    <a class="btn btn-accent" href="contact.html">Discuss your case</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="index.html"><span>Pango Solutions</span></a>
+      <p>Makers of SiM2Pro. Finite element software for manufacturing processes, and the engineering around it.</p>
+      <p class="addr">Chennai, Tamil Nadu<br><a href="tel:+919342349945">+91 9342349945</a><br><a class="mail-link" href="mailto:info@pangoinds.com">info@pangoinds.com</a></p>
+    </div>
+    <nav aria-label="Products">
+      <b>Products</b>
+      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a><a href="mat2pro.html">Mat2Pro</a>
+    </nav>
+    <nav aria-label="Company">
+      <b>Company</b>
+      <a href="services.html">Services</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenCalphad, OpenFOAM, pycalphad, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
+</footer>
+
+<script src="main.js?v=1c5e8830fc"></script>
+</body>
+</html>

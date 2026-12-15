@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css?v=f86536f548">
+<link rel="stylesheet" href="styles.css?v=c7bd75c702">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,8 @@
           <a class="plug" href="htpro.html"><b>HTPro</b><span>Heat treatment</span></a>
           <a class="plug" href="metapro.html"><b>MetaPro</b><span>Metallurgy</span></a>
           <a class="plug" href="matpro.html"><b>MatPro</b><span>Composites</span></a>
+          <p class="menu-head">Separate application</p>
+          <a href="mat2pro.html"><b>Mat2Pro</b><span>CALPHAD thermodynamics</span></a>
         </div>
       </div>
       <a href="services.html">Services</a>
@@ -119,6 +121,33 @@ python -m sim2pro.verification</code></pre>
   <p class="wrap fine anim-note">A real capture of the studio: one real turn with Claude Code on a built-in example, asked "What parts, materials and steps does this study have?"</p>
 </section>
 
+<section class="sec dark compact center" id="claude-run">
+  <div class="wrap">
+    <h2>Ask for a study. <em>Claude builds and runs it.</em></h2>
+    <p class="sub">Asked for a 200 mm steel cantilever with a 2 kN tip load, solved linear and then with large deflections, Claude picked S355 from the material library, meshed 20-node bricks, ran CalculiX twice and compared the two. It also warned that the stress passes the yield.</p>
+  </div>
+  <figure class="wrap hero-photo anim" data-frames="11" data-base="assets/sim2pro-claude-beam/f" data-ms="420" data-hold="2600">
+    <img class="stage-anim" src="assets/sim2pro-claude-beam-poster.jpg" width="1600" height="1000" alt="A steel cantilever bending under a tip load rising to 2 kN, coloured by von Mises stress, with the tip deflection of the large-deflection run on top of the linear result: 3.816 mm against 3.817 mm" loading="lazy">
+  </figure>
+  <p class="wrap fine anim-note">A real run on 15 December 2026: Claude Code over SiM2Pro's MCP server, 24 tool calls, both CalculiX jobs as it set them up. Claude took the plastic part of the S355 card out so the runs differ only in geometry; the beam is elastic and the peak stress sits at the clamp, where it depends on the mesh.</p>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <h2>Structures, flow, casting, <em>additive.</em></h2>
+    <p class="sub">Real solved runs, one per field. Choose one, or let them play in turn.</p>
+  </div>
+  <figure class="wrap hero-photo anim slides" data-every="2000">
+    <img class="stage-anim slide is-on" data-name="Linear structural" data-frames="50" data-base="assets/tower/f" data-slow="6" src="assets/tower-poster.jpg" width="1600" height="1000" alt="Four-legged steel tower with X-bracing leaning under wind and deck loads, members coloured by von Mises stress, linear elastic, computed with CalculiX" loading="lazy">
+    <img class="stage-anim slide" data-name="Nonlinear structural" data-frames="64" data-base="assets/buckling/f" data-slow="6" src="assets/buckling-poster.jpg" width="1600" height="1000" alt="A 12 m steel I-beam under end moments buckling sideways and twisting past the critical moment, a geometrically nonlinear CalculiX run" loading="lazy">
+    <img class="stage-anim slide" data-name="Fluid dynamics" data-frames="54" data-base="assets/cfd/f" data-slow="0" src="assets/cfd-poster.jpg" width="1600" height="1000" alt="Flow in a lid-driven cavity solved with OpenFOAM" loading="lazy">
+    <img class="stage-anim slide" data-name="Casting" data-frames="35" data-base="assets/mat2pro-casting/f" data-slow="4" src="assets/mat2pro-casting-poster.jpg" width="1600" height="1000" alt="An aluminium 4 percent copper casting freezing from a cooled wall, temperature, freezing front and melt flow, run by Claude in Mat2Pro with OpenFOAM" loading="lazy">
+    <img class="stage-anim slide" data-name="Additive" data-frames="43" data-base="assets/am-toolheads/f" data-slow="4" src="assets/am-toolheads-poster.jpg" width="1600" height="1000" alt="Two laser toolheads scanning a plate along their own paths, top-surface temperature, from Truchas' toolhead test" loading="lazy">
+    <div class="slide-tabs" role="group" aria-label="Choose a simulation"><button type="button" class="slide-tab is-on" aria-pressed="true" data-go="0">Linear structural</button><button type="button" class="slide-tab" aria-pressed="false" data-go="1">Nonlinear structural</button><button type="button" class="slide-tab" aria-pressed="false" data-go="2">Fluid dynamics</button><button type="button" class="slide-tab" aria-pressed="false" data-go="3">Casting</button><button type="button" class="slide-tab" aria-pressed="false" data-go="4">Additive</button></div>
+  </figure>
+  <p class="wrap fine anim-note">Linear: an assumed tower, linear elastic, CalculiX. Nonlinear: an I-beam buckling past its critical moment, large deflections, CalculiX. Fluid: OpenFOAM's cavity tutorial. Casting: an Al-4Cu freezing run Claude made in <a href="mat2pro.html">Mat2Pro</a>, 2D on 30 x 30 cells. Additive: Truchas' own two-toolhead test deck run in Docker and read with SiM2Pro's Truchas reader; heat only, a feature test with unit material data, no material added. None is a validated process model.</p>
+</section>
+
 <section class="sec dark" id="openfoam">
   <div class="wrap two">
     <div>
@@ -179,16 +208,16 @@ python -m sim2pro.verification</code></pre>
     </div>
     <nav aria-label="Products">
       <b>Products</b>
-      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a>
+      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a><a href="mat2pro.html">Mat2Pro</a>
     </nav>
     <nav aria-label="Company">
       <b>Company</b>
       <a href="services.html">Services</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a>
     </nav>
   </div>
-  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
+  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenCalphad, OpenFOAM, pycalphad, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js?v=a7c7367560"></script>
+<script src="main.js?v=1c5e8830fc"></script>
 </body>
 </html>

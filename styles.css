@@ -392,6 +392,8 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
 
 /* home hero: a smaller figure that slides through the processes */
 .hero .hero-photo.slides { max-width: 800px; aspect-ratio: 16 / 10; margin-top: 44px; }
+/* a slider in a page section (the SiM2Pro gallery): full width, the frames' own shape */
+.sec .hero-photo.slides { aspect-ratio: 16 / 10; }
 .slides .slide {
   position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: cover;
   opacity: 0; transition: opacity .5s var(--ease);
@@ -409,7 +411,7 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
 .slide-tab.is-on { background: var(--red); color: #fff; }
 @media (max-width: 640px) {
   .slide-tabs { position: static; transform: none; flex-wrap: wrap; justify-content: center; border-radius: 0; background: #0b0b0c; padding: 8px; max-width: none; }
-  .hero .hero-photo.slides { aspect-ratio: auto; }
+  .hero .hero-photo.slides, .sec .hero-photo.slides { aspect-ratio: auto; }
   .slides .slide { position: static; display: none; height: auto; aspect-ratio: 16 / 10; }
   .slides .slide.is-on { display: block; }
   .slide-tab { padding: 9px 12px; }

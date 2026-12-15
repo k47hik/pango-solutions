@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
-<link rel="stylesheet" href="styles.css?v=f86536f548">
+<link rel="stylesheet" href="styles.css?v=c7bd75c702">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,8 @@
           <a class="plug" href="htpro.html"><b>HTPro</b><span>Heat treatment</span></a>
           <a class="plug" href="metapro.html"><b>MetaPro</b><span>Metallurgy</span></a>
           <a class="plug" href="matpro.html"><b>MatPro</b><span>Composites</span></a>
+          <p class="menu-head">Separate application</p>
+          <a href="mat2pro.html"><b>Mat2Pro</b><span>CALPHAD thermodynamics</span></a>
         </div>
       </div>
       <a href="services.html">Services</a>
@@ -93,6 +95,11 @@
         <img class="prod-img" loading="lazy" src="assets/photo-composite.jpg" alt="" width="1200" height="900">
       </a>
     </div>
+
+    <a class="prod wide" href="mat2pro.html">
+      <div><h3>Mat2Pro <small>CALPHAD thermodynamics · separate application</small></h3><p>Our desktop application for thermodynamics: phase diagrams, equilibria and solidification paths with OpenCalphad and pycalphad, a library of more than 3,500 databases, solidification models in OpenFOAM, and Claude as a chatbot over MCP.</p><span class="more">See Mat2Pro</span></div>
+      <img loading="lazy" src="assets/mat2pro-dendrite-poster.jpg" width="1600" height="1000" alt="A four-armed crystal of a pure metal growing into undercooled liquid, simulated in Mat2Pro">
+    </a>
   </div>
 </section>
 
@@ -112,7 +119,7 @@
     <p class="sub">SiM2Pro does not replace these tools. It prepares their input and reads the answer back. Two are ready; the CALPHAD interface is in development.</p>
     <div class="grid feat-grid">
       <article class="feat"><h3>OpenFOAM <small>fluid flow</small></h3><p>Writes a runnable steady incompressible case from your mesh and reads FoamFile dictionaries back. OpenFOAM does the solving.</p><a class="tlink" href="sim2pro.html#openfoam">How it works</a></article>
-      <article class="feat"><h3>CALPHAD <small>thermodynamics · in development</small></h3><p>Will bring equilibrium data from a CALPHAD solver into the metallurgy and heat treatment studies. Not released yet.</p><a class="tlink" href="metapro.html">See MetaPro</a></article>
+      <article class="feat"><h3>CALPHAD <small>thermodynamics · in development</small></h3><p>Will bring equilibrium data from a CALPHAD solver into the metallurgy and heat treatment studies. Not released yet. Until then, CALPHAD runs in Mat2Pro, our separate application.</p><a class="tlink" href="mat2pro.html">See Mat2Pro</a></article>
       <article class="feat"><h3>MCP <small>AI agents</small></h3><p>Serves the Model Context Protocol, so an outside AI agent can build and run a study through typed tools. SiM2Pro calls no AI model itself.</p><a class="tlink" href="learn.html">How to connect one</a></article>
     </div>
   </div>
@@ -139,16 +146,16 @@
     </div>
     <nav aria-label="Products">
       <b>Products</b>
-      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a>
+      <a href="sim2pro.html">SiM2Pro</a><a href="weldpro.html">WeldPro</a><a href="htpro.html">HTPro</a><a href="metapro.html">MetaPro</a><a href="matpro.html">MatPro</a><a href="mat2pro.html">Mat2Pro</a>
     </nav>
     <nav aria-label="Company">
       <b>Company</b>
       <a href="services.html">Services</a><a href="learn.html">Learn</a><a href="contact.html">Contact</a>
     </nav>
   </div>
-  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenFOAM, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
+  <div class="wrap legal"><span>&copy; <span id="year"></span> Pango Solutions</span><span>CalculiX, Gmsh, OpenCalphad, OpenFOAM, pycalphad, PrePoMax and SfePy are the work of their own authors.</span><span>Photographs via Wikimedia Commons. <a href="credits.html">Credits</a></span></div>
 </footer>
 
-<script src="main.js?v=a7c7367560"></script>
+<script src="main.js?v=1c5e8830fc"></script>
 </body>
 </html>
