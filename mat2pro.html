@@ -71,7 +71,7 @@
 <section class="sec">
   <div class="wrap">
     <h2>One alloy, <em>every workspace.</em></h2>
-    <p class="sub">Choose the database and composition once. Each workspace reads the same alloy, and every result goes to one History, yours and Claude's.</p>
+    <p class="sub">Choose the database and composition once. Each workspace reads the same alloy, and every result is kept, yours and Claude's.</p>
     <ol class="pipe four">
       <li><span class="num">01</span><h3>Thermodynamics</h3><p>Equilibria at a point, property diagrams, binary and ternary phase diagrams, Gibbs energy curves.</p></li>
       <li><span class="num">02</span><h3>Solidification</h3><p>Scheil and equilibrium freezing paths, the phases that form, and the heat released.</p></li>
@@ -87,36 +87,7 @@
     <p class="sub">An Al-Si-Cu casting alloy of the ADC12 type, frozen both ways. Without diffusion in the solid, the last liquid lasts 29 K below the equilibrium solidus. That gap is the segregation an anneal has to remove.</p>
   </div>
   <figure class="wrap shot wide-shot"><img loading="lazy" src="assets/mat2pro-solidification.webp" width="1600" height="1000" alt="Mat2Pro's Solidification workspace: the freezing curve of an Al-10.8Si-2.5Cu-0.8Fe-0.2Mn-0.2Mg alloy by Scheil and by the lever rule, from 580 to 500 degrees Celsius, with the seven phases that form, calculated with OpenCalphad and database cost507R"></figure>
-  <p class="wrap fine anim-note">A screenshot of Mat2Pro. The run was started by Claude through MCP, tagged "Claude" in History, and calculated with OpenCalphad, database cost507R.</p>
-</section>
-
-<section class="sec dark compact center" id="claude">
-  <div class="wrap">
-    <h2>Ask Claude. <em>It calculates in Mat2Pro.</em></h2>
-    <p class="sub">The Chatbot panel runs Claude Code with Mat2Pro's MCP server. Claude finds a database, runs the calculation with Mat2Pro's own solvers, and the result lands in History beside yours.</p>
-  </div>
-  <figure class="wrap hero-photo anim" data-frames="24" data-base="assets/mat2pro-chat/f" data-ms="1100" data-hold="6000">
-    <img class="stage-anim" src="assets/mat2pro-chat-poster.jpg" width="1600" height="1000" alt="Mat2Pro with the Chatbot open: asked how to refine molten copper, Claude explains fire refining and electrorefining, then draws the copper-oxygen phase diagram, which opens in the Thermodynamics workspace" loading="lazy">
-  </figure>
-  <p class="wrap fine anim-note">A real conversation from 14 December 2026, replayed in the real Mat2Pro window: the words and tool calls are Claude's own, and the Cu-O diagram is the run it made (Magnusson &amp; Frisk 2014 database, OpenCalphad). The replay is slowed to be read.</p>
-</section>
-
-<section class="sec">
-  <div class="wrap two">
-    <div>
-      <h2>Tools Claude <em>can call.</em></h2>
-      <p class="sub">Mat2Pro ships a Model Context Protocol server. Connect Claude Code or Claude Desktop to it, and Claude works with the same library and solvers you use.</p>
-      <ul class="ticks">
-        <li><b>list_databases</b>: search the library by element and phase</li>
-        <li><b>calculate_equilibrium</b>, <b>property_diagram</b>, <b>phase_diagram</b>, <b>gibbs_energy_curves</b></li>
-        <li><b>solidification</b>: Scheil and equilibrium freezing of one alloy</li>
-        <li><b>material_card</b> and <b>alloy_map</b> for simulations and design</li>
-        <li>Start, follow and stop OpenFOAM simulations</li>
-        <li>Read back earlier runs, including yours</li>
-      </ul>
-    </div>
-    <figure class="plot"><img loading="lazy" src="assets/mat2pro-mcp.webp" width="720" height="560" alt="Mat2Pro's MCP dialog: the command that registers the server with Claude Code, the configuration for Claude Desktop, and the list of tools Claude receives"></figure>
-  </div>
+  <p class="wrap fine anim-note">A screenshot of Mat2Pro. The run was started by Claude through MCP, tagged "Claude", and calculated with OpenCalphad, database cost507R.</p>
 </section>
 
 <section class="sec dark compact center" id="casting">
