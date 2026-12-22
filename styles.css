@@ -818,3 +818,11 @@ td b, .pipe .num { font-variant-numeric: tabular-nums; }
 
 /* Contact form: the Tab hint only where there is a keyboard to press it */
 @media (hover: none) { .form .tab-hint { display: none; } }
+
+/* WhatsApp: a small black pill, bottom right, on every page. */
+.wa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35), 0 6px 20px rgba(0, 0, 0, .18); transition: background .2s, transform .2s; }
+.wa-float:hover, .wa-float:focus-visible { background: var(--red); transform: translateY(-1px); }
+.wa-float:active { transform: scale(.97); }
+.contact-cards p { margin-top: 6px; }
+@media (max-width: 640px) { .wa-float { padding: 12px; } .wa-float span { display: none; } }
+@media print { .wa-float { display: none; } }
