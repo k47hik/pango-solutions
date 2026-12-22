@@ -354,7 +354,7 @@ td b { font-weight: 600; color: var(--red); margin-right: 8px; }
 .credits table { min-width: 640px; }
 
 .brand { white-space: nowrap; }
-@media (max-width: 350px) { .brand small { display: none; } }
+@media (max-width: 370px) { .brand small { display: none; } }
 
 /* menu: the platform, then its plugins */
 .menu-head { font-size: .72rem; font-weight: 600; color: var(--grey); padding: 10px 16px 4px; }

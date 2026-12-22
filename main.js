@@ -178,7 +178,7 @@ if (form) {
         form.classList.remove("tried");
         note.classList.add("ok"); // a confirmation, shown in ink
         note.textContent =
-          "Thank you for contacting Pango Solutions. We have received your message, and a member of our team will contact you shortly.";
+          "Thank you for contacting Pango Industrial Solutions. We have received your message, and a member of our team will contact you shortly.";
       })
       .catch(() => {
         note.classList.remove("ok");
