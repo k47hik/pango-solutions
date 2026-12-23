@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pangoinds.com/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/cfd-analysis.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/composite-simulation.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pangoinds.com/contact.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pangoinds.com/credits.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://pangoinds.com/htpro.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://pangoinds.com/learn.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://pangoinds.com/mat2pro.html</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://pangoinds.com/matpro.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://pangoinds.com/metapro.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://pangoinds.com/products.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://pangoinds.com/fea-consulting.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/heat-treatment-simulation.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/htpro.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/learn.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/mat2pro.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/matpro.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/metapro.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/products.html</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://pangoinds.com/services.html</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://pangoinds.com/sim2pro.html</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://pangoinds.com/weldpro.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://pangoinds.com/sim2pro.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/topology-optimisation.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/welding-simulation.html</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pangoinds.com/weldpro.html</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

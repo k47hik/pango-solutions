@@ -109,8 +109,8 @@ code { font: 400 .9em var(--mono); background: var(--mist); padding: 2px 6px; bo
 .brand small { font-size: .75rem; font-weight: 500; color: var(--grey); margin-left: 6px; letter-spacing: 0; }
 .links { display: flex; align-items: center; gap: 30px; }
 .links a:not(.btn) { text-decoration: none; font-size: .82rem; color: var(--ink); opacity: .82; transition: opacity .2s; }
-.links a:not(.btn):hover, .links a[aria-current="page"] { opacity: 1; }
-.links a[aria-current="page"] { font-weight: 600; }
+.links a:not(.btn):hover, .links a[aria-current] { opacity: 1; }
+.links a[aria-current] { font-weight: 600; }
 .nav-cta { padding: 8px 15px; font-size: .82rem; }
 .drop { position: relative; display: flex; align-items: center; height: 52px; }
 .caret { display: inline-block; width: 5px; height: 5px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(45deg) translateY(-3px); margin-left: 6px; }
@@ -826,3 +826,45 @@ td b, .pipe .num { font-variant-numeric: tabular-nums; }
 .contact-cards p { margin-top: 6px; }
 @media (max-width: 640px) { .wa-float { padding: 12px; } .wa-float span { display: none; } }
 @media print { .wa-float { display: none; } }
+
+/* Service pages (2026-12-23). Footer: a Services column beside Products. Tablets and phones give the address
+   its own row; phones lay the Company links side by side, so that column adds one row and not three. */
+.foot-in { grid-template-columns: 2fr 1fr 1.2fr .8fr; }
+@media (max-width: 980px) {
+  .foot-in { grid-template-columns: repeat(3, 1fr); }
+  .foot-in > div { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .foot-in { grid-template-columns: 1fr 1fr; }
+  .foot .foot-co { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: var(--space-xl); }
+  .foot .foot-co b { flex-basis: 100%; }
+}
+
+/* A card with a page of its own: the heading is the link and the whole card takes the click. The chevron of the
+   site's other standalone links stands in the card's right margin, so a long title never pushes it to a new line */
+.q.go { position: relative; }
+.q.go h3 { padding-right: 12px; }
+.q.go h3 a { color: inherit; text-decoration: none; }
+.q.go h3 a::before { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.q.go h3 a::after {
+  content: ""; position: absolute; right: 18px; top: calc(var(--card-pad) + .5em); width: 8px; height: 8px;
+  border-top: 1.6px solid var(--red); border-right: 1.6px solid var(--red);
+  transform: rotate(45deg); transition: translate var(--t-base) var(--ease);
+}
+.q.go:hover h3 a { text-decoration: underline; }
+.q.go:hover h3 a::after { translate: 4px 0; }
+
+/* Links inside a card's sentence, a note or the home page's Consulting line: underlined like the spec rows */
+.q p a, .svc .fine a { color: var(--red); text-decoration: underline; }
+.q p a:hover, .svc .fine a:hover { color: var(--red-deep); }
+.svc .fine { margin-top: var(--space-md); }
+.biglist a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; }
+.biglist a:hover { color: var(--red-bright); text-decoration-color: currentColor; }
+
+/* A chart has a second drawing for phones, with larger text and fewer ticks */
+.plot picture { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .q.go h3 a::after { transition: none; }
+  .q.go:hover h3 a::after { translate: none; }
+}
