@@ -826,6 +826,10 @@ td b, .pipe .num { font-variant-numeric: tabular-nums; }
 .contact-cards p { margin-top: 6px; }
 @media (max-width: 640px) { .wa-float { padding: 12px; } .wa-float span { display: none; } }
 @media print { .wa-float { display: none; } }
+/* End of the page: the last footer lines stay clear of that button. Up to 1400 px the text column reaches under
+   it, so the footer ends 16 px lower; on phones those lines stop short of the button instead */
+@media (min-width: 641px) and (max-width: 1400px) { .foot { padding-bottom: var(--space-2xl); } }
+@media (max-width: 640px) { .legal { padding-right: var(--space-3xl); } }
 
 /* Service pages (2026-12-23). Footer: a Services column beside Products. Tablets and phones give the address
    its own row; phones lay the Company links side by side, so that column adds one row and not three. */
